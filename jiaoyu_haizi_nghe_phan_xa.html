@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教育孩子 · 听力反应训练</title>
+<style>
+  :root{
+    --matcha-deep:#4F5D40;
+    --matcha:#7E9268;
+    --matcha-mid:#9FB086;
+    --matcha-soft:#DCE4CE;
+    --cream:#FBF8F0;
+    --card:#FFFEFA;
+    --gold:#C99A3A;
+    --ink:#33392C;
+    --muted:#75806A;
+    --line:rgba(126,146,104,0.28);
+    --red:#B85450;
+    --green:#5C8A4A;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Noto Sans TC","Noto Sans SC",-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;
+    padding-bottom:60px;
+  }
+  header{
+    padding:36px 20px 26px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:
+      repeating-linear-gradient(0deg, rgba(79,93,64,0.08) 0px, rgba(79,93,64,0.08) 1.5px, transparent 1.5px, transparent 26px),
+      repeating-linear-gradient(90deg, rgba(79,93,64,0.08) 0px, rgba(79,93,64,0.08) 1.5px, transparent 1.5px, transparent 26px),
+      var(--cream);
+  }
+  .eyebrow{ font-size:12px; letter-spacing:.2em; color:var(--matcha); font-weight:700; text-transform:uppercase; }
+  h1{ font-family:"Noto Serif TC",serif; font-size:30px; color:var(--matcha-deep); margin:10px 0 6px; }
+  .sub{ font-size:14.5px; color:var(--muted); font-style:italic; max-width:560px; margin:0 auto; }
+  .demo-badge{
+    display:inline-block; margin-top:14px;
+    background:var(--gold); color:#fff; font-size:11.5px; font-weight:700;
+    padding:4px 12px; border-radius:20px; letter-spacing:.05em;
+  }
+
+  main{ max-width:720px; margin:0 auto; padding:0 20px; }
+
+  .quickstart-wrap{ max-width:720px; margin:0 auto; padding:0 20px; }
+  .quickstart{
+    margin-top:26px;
+    background:var(--card); border:1.5px solid var(--gold);
+    border-radius:8px; padding:18px 22px;
+  }
+  .quickstart b{ font-family:"Noto Serif TC",serif; font-size:15.5px; color:#8a6a1e; display:block; margin-bottom:8px; }
+  .quickstart ol{ margin:0; padding-left:20px; }
+  .quickstart li{ font-size:13.5px; margin-bottom:6px; color:var(--ink); }
+  .quickstart li b{ display:inline; font-size:inherit; color:var(--matcha-deep); margin:0; }
+
+  .round-head{ display:flex; align-items:baseline; gap:10px; margin:44px 0 6px; }
+  .round-num{ background:var(--matcha-deep); color:#fff; font-size:12.5px; font-weight:700; padding:3px 11px; border-radius:2px; }
+  .round-head h2{ font-family:"Noto Serif TC",serif; font-size:22px; margin:0; color:var(--matcha-deep); }
+  .round-desc{ font-size:13.5px; color:var(--muted); margin-bottom:20px; }
+  .diff-bar{
+    display:flex; gap:3px; margin-bottom:18px;
+  }
+  .diff-bar span{ flex:1; height:4px; border-radius:2px; background:var(--matcha-soft); }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:6px;
+    padding:20px 22px; margin-bottom:16px; box-shadow:0 1px 3px rgba(79,93,64,0.06);
+  }
+  .card-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:6px; }
+  .tag-group{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .item-tag{ font-size:12.5px; color:var(--matcha); font-weight:700; letter-spacing:.04em; }
+  .diff-tag{ font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:10px; letter-spacing:.03em; }
+  .diff-easy{ background:#E4EFDC; color:var(--green); }
+  .diff-med{ background:#FBF3E3; color:#8a6a1e; }
+  .diff-hard{ background:#F5E4E2; color:var(--red); }
+  .poll-tag{ background:none; border:1px dashed var(--matcha-mid); color:var(--muted); font-size:10px; font-weight:600; padding:1px 8px; border-radius:10px; letter-spacing:.02em; }
+
+  .gv-toggle{ font-size:11.5px; color:var(--muted); background:none; border:1px solid var(--line); border-radius:20px; padding:3px 10px; cursor:pointer; }
+  .gv-toggle:hover{ background:var(--matcha-soft); }
+  .gv-script{ display:none; background:#FBF3E3; border-left:3px solid var(--gold); padding:10px 14px; margin-bottom:14px; border-radius:0 4px 4px 0; font-size:14px; }
+  .gv-script.show{ display:block; }
+  .gv-script .label{ font-size:11px; font-weight:700; color:#8a6a1e; letter-spacing:.05em; margin-bottom:4px; }
+  .gv-script .py{ color:var(--muted); font-style:italic; font-size:13px; margin-top:3px; }
+
+  .timer-row{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .timer-circle{
+    width:46px; height:46px; border-radius:50%; border:3px solid var(--matcha-soft);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:17px;
+    color:var(--matcha-deep); flex-shrink:0; transition:border-color .2s, color .2s;
+  }
+  .timer-circle.running{ border-color:var(--gold); color:var(--gold); }
+  .timer-circle.done{ border-color:var(--red); color:var(--red); }
+  .start-btn{ background:var(--matcha-deep); color:#fff; border:none; padding:10px 20px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer; }
+  .start-btn:hover{ background:var(--matcha); }
+  .start-btn:disabled{ background:#c7cdbe; cursor:not-allowed; }
+  .reveal-btn{
+    display:none; background:var(--gold); color:#fff; border:none;
+    padding:10px 20px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer;
+  }
+  .reveal-btn.ready{ display:inline-block; }
+  .reveal-btn:hover{ background:#b6862f; }
+  .status-text{ font-size:13px; color:var(--muted); }
+
+  .choices{ display:flex; gap:10px; flex-wrap:wrap; }
+  .choice-btn{
+    flex:1; min-width:120px; background:var(--cream); border:1.5px solid var(--matcha-soft);
+    border-radius:6px; padding:10px 10px; cursor:pointer; text-align:center; transition:all .15s;
+    position:relative;
+  }
+  .num-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--matcha-deep); color:#fff; font-size:11.5px; font-weight:700;
+    margin-bottom:5px;
+  }
+  .choice-btn.correct .num-badge{ background:var(--green); }
+  .choice-btn.wrong .num-badge{ background:var(--red); }
+  .tf-btn.correct .num-badge{ background:var(--green); }
+  .tf-btn.wrong .num-badge{ background:var(--red); }
+  .choice-btn .cz{ font-size:16px; font-family:"Noto Serif TC",serif; font-weight:600; color:var(--ink); display:block; }
+  .choice-btn .cp{ font-size:11px; color:var(--muted); font-style:italic; display:block; margin-top:2px; }
+  .choice-btn:hover:not(:disabled){ border-color:var(--matcha); background:var(--matcha-soft); }
+  .choice-btn.selected{ border-color:var(--matcha); background:var(--matcha-soft); }
+  .choice-btn.correct{ background:#E4EFDC; border-color:var(--green); }
+  .choice-btn.correct .cz, .choice-btn.correct .cp{ color:var(--green); }
+  .choice-btn.wrong{ background:#F5E4E2; border-color:var(--red); }
+  .choice-btn.wrong .cz, .choice-btn.wrong .cp{ color:var(--red); }
+  .choice-btn:disabled{ cursor:default; }
+
+  .tf-row{ display:flex; gap:12px; }
+  .tf-btn{ flex:1; padding:12px; border-radius:6px; border:1.5px solid var(--matcha-soft); background:var(--cream); cursor:pointer; text-align:center; }
+  .tf-btn .cz{ font-size:16px; font-weight:700; font-family:"Noto Serif TC",serif; display:block; }
+  .tf-btn .cp{ font-size:11px; font-style:italic; display:block; margin-top:2px; color:var(--muted); }
+  .tf-btn.dui .cz{ color:var(--matcha-deep); }
+  .tf-btn.budui .cz{ color:#9a5a4a; }
+  .tf-btn:hover:not(:disabled){ background:var(--matcha-soft); }
+  .tf-btn.correct{ background:#E4EFDC; border-color:var(--green); }
+  .tf-btn.correct .cz, .tf-btn.correct .cp{ color:var(--green); }
+  .tf-btn.wrong{ background:#F5E4E2; border-color:var(--red); }
+  .tf-btn.wrong .cz, .tf-btn.wrong .cp{ color:var(--red); }
+  .tf-btn:disabled{ cursor:default; }
+
+  .claim{ font-size:16px; margin-bottom:6px; padding:10px 14px; background:var(--matcha-soft); border-radius:4px; }
+  .claim-py{ font-size:12px; color:var(--muted); font-style:italic; margin:-8px 0 14px 14px; }
+
+  .sample-answer{ display:none; margin-top:4px; background:#FBF3E3; border-left:3px solid var(--gold); padding:12px 16px; border-radius:0 4px 4px 0; }
+  .sample-answer.show{ display:block; }
+  .sa-group{ margin-bottom:10px; }
+  .sa-group:last-child{ margin-bottom:0; padding-top:10px; border-top:1px dashed var(--gold); }
+  .sa-label{ font-size:11px; font-weight:700; color:#8a6a1e; letter-spacing:.05em; margin-bottom:5px; }
+  .sa-zh{ font-size:15.5px; }
+  .sa-py{ font-size:12.5px; color:var(--muted); font-style:italic; margin-top:4px; }
+
+  .note-box{ margin-top:44px; padding:18px 22px; background:var(--matcha-soft); border-radius:6px; font-size:13.5px; color:var(--matcha-deep); }
+  .note-box b{ display:block; margin-bottom:6px; font-family:"Noto Serif TC",serif; font-size:15px; }
+  .note-box b.sub2{ font-size:13.5px; margin-top:14px; }
+
+  footer{ text-align:center; padding:40px 20px 10px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">教育孩子 · 听力反应训练</div>
+  <h1>Luyện nghe phản xạ nhanh</h1>
+  <div class="sub">4 vòng, mỗi vòng 10 câu — độ khó tăng dần từ dễ đến khó. Đáp án có kèm pinyin.</div>
+  <div class="demo-badge">40 câu · 4 vòng · dễ → khó</div>
+</header>
+
+<div class="quickstart-wrap">
+<div class="quickstart">
+  <b>⚡ Cách chạy nhanh</b>
+  <ol>
+    <li>Bấm <b>"👁 GV xem kịch bản"</b> ở câu cần đọc (nhớ ẩn lại nếu đang chia sẻ màn hình)</li>
+    <li>Đọc to câu cho học viên nghe → bấm <b>"▶ 开始"</b> để tính giờ</li>
+    <li>Vòng 1-2: học viên gõ <b>số đáp án</b> vào ô chat trong lúc đếm giờ · Vòng 3-4: học viên trả lời to bằng miệng</li>
+    <li>Hết giờ: bấm nút <b>"👁 Xem đáp án"</b> khi cả lớp đã trả lời xong — trang mới tô xanh đáp án đúng (V1-2) hoặc hiện "参考答案" (V3-4)</li>
+  </ol>
+</div>
+</div>
+
+<main id="main"></main>
+
+
+<main id="main"></main>
+
+<script>
+const ROUND1 = [
+  {gvZh:"爷爷奶奶什么都答应，把孙子宠得不像话。", gvPy:"Yéye nǎinai shénme dōu dāying, bǎ sūnzi chǒng de bú xiànghuà.",
+   choices:[{zh:"严格",py:"yángé"},{zh:"溺爱",py:"nì'ài"},{zh:"尊重",py:"zūnzhòng"}], ans:1},
+  {gvZh:"现在很多家长拼命帮孩子报名各种补习班。", gvPy:"Xiànzài hěn duō jiāzhǎng pīnmìng bāng háizi bàomíng gèzhǒng bǔxíbān.",
+   choices:[{zh:"兴趣班",py:"xìngqùbān"},{zh:"课外活动",py:"kèwài huódòng"},{zh:"补习班",py:"bǔxíbān"}], ans:2},
+  {gvZh:"老师表扬他考试进步了，他听了很高兴，更有信心了。", gvPy:"Lǎoshī biǎoyáng tā kǎoshì jìnbù le, tā tīngle hěn gāoxìng, gèng yǒu xìnxīn le.",
+   choices:[{zh:"表扬",py:"biǎoyáng"},{zh:"批评",py:"pīpíng"},{zh:"惩罚",py:"chéngfá"}], ans:0},
+  {gvZh:"他从小就很懂事，很少让父母操心。", gvPy:"Tā cóngxiǎo jiù hěn dǒngshì, hěn shǎo ràng fùmǔ cāoxīn.",
+   choices:[{zh:"懂事",py:"dǒngshì"},{zh:"任性",py:"rènxìng"},{zh:"幼稚",py:"yòuzhì"}], ans:0},
+  {gvZh:"这个决定不是他自己做的，从小到大都是爸妈帮他决定。", gvPy:"Zhège juédìng bú shì tā zìjǐ zuò de, cóngxiǎo dàodà dōu shì bàmā bāng tā juédìng.",
+   choices:[{zh:"依赖",py:"yīlài"},{zh:"独立",py:"dúlì"},{zh:"自信",py:"zìxìn"}], ans:0},
+  {gvZh:"孩子十三四岁的时候，常常会开始跟父母顶嘴、不听话。", gvPy:"Háizi shísān sì suì de shíhòu, chángcháng huì kāishǐ gēn fùmǔ dǐngzuǐ, bù tīnghuà.",
+   choices:[{zh:"叛逆期",py:"pànnìqī"},{zh:"懂事",py:"dǒngshì"},{zh:"成熟",py:"chéngshú"}], ans:0},
+  {gvZh:"这个孩子做错事之后，会自己想一想哪里做得不对。", gvPy:"Zhège háizi zuòcuò shì zhīhòu, huì zìjǐ xiǎng yi xiǎng nǎlǐ zuò de bú duì.",
+   choices:[{zh:"反省",py:"fǎnxǐng"},{zh:"犯错",py:"fàncuò"},{zh:"后果",py:"hòuguǒ"}], ans:0},
+  {gvZh:"父母对孩子要求太高，希望他将来能非常成功。", gvPy:"Fùmǔ duì háizi yāoqiú tài gāo, xīwàng tā jiānglái néng fēicháng chénggōng.",
+   choices:[{zh:"望子成龙",py:"wàngzǐchénglóng"},{zh:"因材施教",py:"yīncáishījiào"},{zh:"自律",py:"zìlǜ"}], ans:0},
+  {gvZh:"老师会根据每个学生不同的程度调整教法。", gvPy:"Lǎoshī huì gēnjù měi ge xuésheng bùtóng de chéngdù tiáozhěng jiàofǎ.",
+   choices:[{zh:"因材施教",py:"yīncáishījiào"},{zh:"应试教育",py:"yìngshì jiàoyù"},{zh:"素质教育",py:"sùzhì jiàoyù"}], ans:0},
+  {gvZh:"老师们已经开始重视学生的品格和创造力，而不只是考试分数。", gvPy:"Lǎoshīmen yǐjīng kāishǐ zhòngshì xuésheng de pǐngé hé chuàngzàolì, ér bùzhǐ shì kǎoshì fēnshù.",
+   choices:[{zh:"起跑点",py:"qǐpǎodiǎn"},{zh:"应试教育",py:"yìngshì jiàoyù"},{zh:"素质教育",py:"sùzhì jiàoyù"}], ans:2}
+];
+
+const ROUND2 = [
+  {gvZh:"小华的爷爷奶奶帮忙带他，从小到大几乎没让爸妈操过心。", gvPy:"Xiǎohuá de yéye nǎinai bāngmáng dài tā, cóngxiǎo dàodà jīhū méi ràng bàmā cāoguò xīn.",
+   claimZh:"小华是靠隔代教育长大的。", claimPy:"Xiǎohuá shì kào gédài jiàoyù zhǎngdà de.", ans:"dui"},
+  {gvZh:"小蓝的父母常常在亲戚面前拿她跟表姐比较成绩，让她压力很大。", gvPy:"Xiǎolán de fùmǔ chángcháng zài qīnqi miànqián ná tā gēn biǎojiě bǐjiào chéngjī, ràng tā yālì hěn dà.",
+   claimZh:"小蓝的爸妈常常比较孩子的成绩。", claimPy:"Xiǎolán de bàmā chángcháng bǐjiào háizi de chéngjī.", ans:"dui"},
+  {gvZh:"这个孩子每次考不好，爸妈都会耐心跟他分析原因，从来不骂他。", gvPy:"Zhège háizi měicì kǎo bù hǎo, bàmā dōu huì nàixīn gēn tā fēnxī yuányīn, cónglái bú mà tā.",
+   claimZh:"这对父母常常批评孩子。", claimPy:"Zhè duì fùmǔ chángcháng pīpíng háizi.", ans:"budui"},
+  {gvZh:"小方每次犯错，爸爸都会先听他解释原因，再一起讨论怎么改进。", gvPy:"Xiǎofāng měicì fàncuò, bàba dōu huì xiān tīng tā jiěshì yuányīn, zài yìqǐ tǎolùn zěnme gǎijìn.",
+   claimZh:"小方的爸爸从来不给他解释的机会。", claimPy:"Xiǎofāng de bàba cónglái bù gěi tā jiěshì de jīhuì.", ans:"budui"},
+  {gvZh:"小雨的妈妈很尊重她的兴趣，让她自己选择要不要学画画。", gvPy:"Xiǎoyǔ de māma hěn zūnzhòng tā de xìngqù, ràng tā zìjǐ xuǎnzé yào bú yào xué huàhuà.",
+   claimZh:"小雨的妈妈帮她决定了所有的兴趣班。", claimPy:"Xiǎoyǔ de māma bāng tā juédìngle suǒyǒu de xìngqùbān.", ans:"budui"},
+  {gvZh:"小美的爸妈从小就很严格，规定她每天只能看半小时电视。", gvPy:"Xiǎoměi de bàmā cóngxiǎo jiù hěn yángé, guīdìng tā měitiān zhǐ néng kàn bàn xiǎoshí diànshì.",
+   claimZh:"小美的爸妈很溺爱她。", claimPy:"Xiǎoměi de bàmā hěn nì'ài tā.", ans:"budui"},
+  {gvZh:"小杰放学后要上三个补习班，几乎没有自己的时间。", gvPy:"Xiǎojié fàngxué hòu yào shàng sān ge bǔxíbān, jīhū méiyǒu zìjǐ de shíjiān.",
+   claimZh:"小杰的课余生活很轻松。", claimPy:"Xiǎojié de kèyú shēnghuó hěn qīngsōng.", ans:"budui"},
+  {gvZh:"小明因为不想让爸妈失望，所以从来不敢说真话。", gvPy:"Xiǎomíng yīnwèi bùxiǎng ràng bàmā shīwàng, suǒyǐ cónglái bùgǎn shuō zhēnhuà.",
+   claimZh:"小明会说假话骗父母。", claimPy:"Xiǎomíng huì shuō jiǎhuà piàn fùmǔ.", ans:"dui"},
+  {gvZh:"小安虽然常常被老师批评，但他从来不会因此而讨厌学习，反而更努力。", gvPy:"Xiǎo'ān suīrán chángcháng bèi lǎoshī pīpíng, dàn tā cónglái bú huì yīncǐ ér tǎoyàn xuéxí, fǎn'ér gèng nǔlì.",
+   claimZh:"小安因为被批评而放弃学习。", claimPy:"Xiǎo'ān yīnwèi bèi pīpíng ér fàngqì xuéxí.", ans:"budui"},
+  {gvZh:"小婷的父母虽然对她要求很高，但从来不会把自己的期望强加给她，一切都尊重她的想法。", gvPy:"Xiǎotíng de fùmǔ suīrán duì tā yāoqiú hěn gāo, dàn cónglái bú huì bǎ zìjǐ de qīwàng qiángjiā gěi tā, yíqiè dōu zūnzhòng tā de xiǎngfǎ.",
+   claimZh:"小婷的父母属于\"望子成龙\"的类型。", claimPy:"Xiǎotíng de fùmǔ shǔyú \"wàngzǐchénglóng\" de lèixíng.", ans:"budui"}
+];
+
+const ROUND3 = [
+  {gvZh:"你觉得体罚孩子好不好？", gvPy:"Nǐ juéde tǐfá háizi hǎo bù hǎo?",
+   sampleZh:"我觉得不好，体罚可能会伤害孩子的心理，还是耐心沟通比较好。", samplePy:"Wǒ juéde bù hǎo, tǐfá kěnéng huì shānghài háizi de xīnlǐ, háishì nàixīn gōutōng bǐjiào hǎo.", sample2Zh:"我觉得不好，因为体罚没办法真正解决问题。", sample2Py:"Wǒ juéde bù hǎo, yīnwèi tǐfá méi bànfǎ zhēnzhèng jiějué wèntí."},
+  {gvZh:"你觉得表扬孩子重要不重要？", gvPy:"Nǐ juéde biǎoyáng háizi zhòngyào bú zhòngyào?",
+   sampleZh:"我觉得很重要，因为表扬能让孩子更有自信。", samplePy:"Wǒ juéde hěn zhòngyào, yīnwèi biǎoyáng néng ràng háizi gèng yǒu zìxìn.", sample2Zh:"我觉得很重要，适当的表扬可以增加孩子学习的动力。", sample2Py:"Wǒ juéde hěn zhòngyào, shìdàng de biǎoyáng kěyǐ zēngjiā háizi xuéxí de dònglì."},
+  {gvZh:"你觉得孩子考试考不好的时候，父母应该批评还是鼓励？", gvPy:"Nǐ juéde háizi kǎoshì kǎo bù hǎo de shíhòu, fùmǔ yīnggāi pīpíng háishì gǔlì?",
+   sampleZh:"我觉得应该鼓励，因为批评太多会让孩子失去自信。", samplePy:"Wǒ juéde yīnggāi gǔlì, yīnwèi pīpíng tài duō huì ràng háizi shīqù zìxìn.", sample2Zh:"我觉得应该先了解原因，再决定要鼓励还是提醒他改进。", sample2Py:"Wǒ juéde yīnggāi xiān liǎojiě yuányīn, zài juédìng yào gǔlì háishì tíxǐng tā gǎijìn."},
+  {gvZh:"你觉得现在的孩子压力大不大？为什么？", gvPy:"Nǐ juéde xiànzài de háizi yālì dà bú dà? Wèishénme?",
+   sampleZh:"我觉得压力很大，因为要上很多补习班，还要面对父母的期望。", samplePy:"Wǒ juéde yālì hěn dà, yīnwèi yào shàng hěn duō bǔxíbān, hái yào miànduì fùmǔ de qīwàng.", sample2Zh:"我觉得压力很大，因为学校和家长都很重视成绩。", sample2Py:"Wǒ juéde yālì hěn dà, yīnwèi xuéxiào hé jiāzhǎng dōu hěn zhòngshì chéngjì."},
+  {gvZh:"你支持\"应试教育\"还是\"素质教育\"？", gvPy:"Nǐ zhīchí \"yìngshì jiàoyù\" háishì \"sùzhì jiàoyù\"?",
+   sampleZh:"我比较支持素质教育，因为它更注重孩子的全面发展。", samplePy:"Wǒ bǐjiào zhīchí sùzhì jiàoyù, yīnwèi tā gèng zhùzhòng háizi de quánmiàn fāzhǎn.", sample2Zh:"我觉得两者都需要，只是素质教育应该占更多比重。", sample2Py:"Wǒ juéde liǎngzhě dōu xūyào, zhǐshì sùzhì jiàoyù yīnggāi zhàn gèng duō bǐzhòng."},
+  {gvZh:"如果爷爷奶奶太溺爱孙子，你会怎么提醒他们？", gvPy:"Rúguǒ yéye nǎinai tài nì'ài sūnzi, nǐ huì zěnme tíxǐng tāmen?",
+   sampleZh:"我会跟他们说，太溺爱可能会让孩子变得任性。", samplePy:"Wǒ huì gēn tāmen shuō, tài nì'ài kěnéng huì ràng háizi biàn de rènxìng.", sample2Zh:"我会找机会跟他们分享一些教育孩子的文章或例子。", sample2Py:"Wǒ huì zhǎo jīhuì gēn tāmen fēnxiǎng yìxiē jiàoyù háizi de wénzhāng huò lìzi."},
+  {gvZh:"如果你发现孩子在学校说了谎，你会怎么处理？", gvPy:"Rúguǒ nǐ fāxiàn háizi zài xuéxiào shuōle huǎng, nǐ huì zěnme chǔlǐ?",
+   sampleZh:"我会先冷静地问清楚原因，再跟他说明说谎的后果，而不是马上处罚他。", samplePy:"Wǒ huì xiān lěngjìng de wèn qīngchu yuányīn, zài gēn tā shuōmíng shuōhuǎng de hòuguǒ, ér búshì mǎshàng chǔfá tā.", sample2Zh:"我会告诉他，说实话比说谎更容易得到大人的信任。", sample2Py:"Wǒ huì gàosu tā, shuō shíhuà bǐ shuōhuǎng gèng róngyì dédào dàrén de xìnrèn."},
+  {gvZh:"如果你的孩子进入叛逆期，你会怎么办？", gvPy:"Rúguǒ nǐ de háizi jìnrù pànnìqī, nǐ huì zěnme bàn?",
+   sampleZh:"我会试着跟他好好沟通，了解他心里真正的想法。", samplePy:"Wǒ huì shìzhe gēn tā hǎohǎo gōutōng, liǎojiě tā xīnlǐ zhēnzhèng de xiǎngfǎ.", sample2Zh:"我会给他多一点空间，同时保持关心，不会一直逼他。", sample2Py:"Wǒ huì gěi tā duō yìdiǎn kōngjiān, tóngshí bǎochí guānxīn, bú huì yìzhí bī tā."},
+  {gvZh:"你觉得\"隔代教育\"对孩子的影响是好是坏？请说说你的理由。", gvPy:"Nǐ juéde \"gédài jiàoyù\" duì háizi de yǐngxiǎng shì hǎo shì huài? Qǐng shuōshuo nǐ de lǐyóu.",
+   sampleZh:"我觉得要看情况，如果爷爷奶奶懂得适度而不是一味溺爱，其实也能让孩子感受到更多关爱。", samplePy:"Wǒ juéde yào kàn qíngkuàng, rúguǒ yéye nǎinai dǒngde shìdù ér búshì yíwèi nì'ài, qíshí yě néng ràng háizi gǎnshòu dào gèng duō guān'ài.", sample2Zh:"我觉得关键是爸妈要跟长辈沟通好教育方式，不要让孩子无所适从。", sample2Py:"Wǒ juéde guānjiàn shì bàmā yào gēn zhǎngbèi gōutōng hǎo jiàoyù fāngshì, bú yào ràng háizi wúsuǒshìcóng."},
+  {gvZh:"如果你和另一半对教育孩子的方式意见不同，你会怎么解决？", gvPy:"Rúguǒ nǐ hé lìng yíbàn duì jiàoyù háizi de fāngshì yìjiàn bùtóng, nǐ huì zěnme jiějué?",
+   sampleZh:"我会先听听对方的想法，再一起讨论出一个我们都能接受的教育方式。", samplePy:"Wǒ huì xiān tīngting duìfāng de xiǎngfǎ, zài yìqǐ tǎolùn chū yí ge wǒmen dōu néng jiēshòu de jiàoyù fāngshì.", sample2Zh:"我们会尽量不在孩子面前吵架，私下沟通达成共识。", sample2Py:"Wǒmen huì jǐnliàng bú zài háizi miànqián chǎojià, sīxià gōutōng dáchéng gòngshí."}
+];
+
+const ROUND4 = [
+  {gvZh:"A：我儿子今天主动跟我说了实话，我很高兴。", gvPy:"Wǒ érzi jīntiān zhǔdòng gēn wǒ shuōle shíhuà, wǒ hěn gāoxìng.",
+   sampleZh:"那太好了，你平常一定常常鼓励他说真话，他才会这么信任你。", samplePy:"Nà tài hǎo le, nǐ píngcháng yídìng chángcháng gǔlì tā shuō zhēnhuà, tā cái huì zhème xìnrèn nǐ.", sample2Zh:"真不容易，这说明你们的亲子关系很好。", sample2Py:"Zhēn bù róngyì, zhè shuōmíng nǐmen de qīnzǐ guānxì hěn hǎo."},
+  {gvZh:"A：我女儿这次考试进步了很多，我想好好表扬她。", gvPy:"Wǒ nǚ'ér zhè cì kǎoshì jìnbùle hěn duō, wǒ xiǎng hǎohǎo biǎoyáng tā.",
+   sampleZh:"真替她开心！你可以具体说说她哪里进步了，这样表扬会更有效果。", samplePy:"Zhēn tì tā kāixīn! Nǐ kěyǐ jùtǐ shuōshuo tā nǎlǐ jìnbù le, zhèyàng biǎoyáng huì gèng yǒu xiàoguǒ.", sample2Zh:"太棒了，别忘了也问问她是怎么做到的，让她自己也有成就感。", sample2Py:"Tài bàng le, bié wàngle yě wènwen tā shì zěnme zuò dào de, ràng tā zìjǐ yě yǒu chéngjiùgǎn."},
+  {gvZh:"A：我儿子这次考试没考好，我真的很失望。", gvPy:"Wǒ érzi zhè cì kǎoshì méi kǎo hǎo, wǒ zhēnde hěn shīwàng.",
+   sampleZh:"别太担心，一次考不好没关系，重要的是找到原因，下次努力就好。", samplePy:"Bié tài dānxīn, yí cì kǎo bù hǎo méi guānxì, zhòngyào de shì zhǎodào yuányīn, xiàcì nǔlì jiù hǎo.", sample2Zh:"先别急着失望，可以跟他聊聊，看看是不是有什么原因影响了发挥。", sample2Py:"Xiān bié jízhe shīwàng, kěyǐ gēn tā liáoliao, kànkan shìbúshì yǒu shénme yuányīn yǐngxiǎngle fāhuī."},
+  {gvZh:"A：我最近常常忍不住骂孩子，骂完又很后悔。", gvPy:"Wǒ zuìjìn chángcháng rěnbúzhù mà háizi, màwán yòu hěn hòuhuǐ.",
+   sampleZh:"情绪来的时候可以先深呼吸，冷静一下再跟孩子说话。", samplePy:"Qíngxù lái de shíhòu kěyǐ xiān shēnhūxī, lěngjìng yíxià zài gēn háizi shuōhuà.", sample2Zh:"每个人都有情绪不好的时候，重要的是骂完之后要跟孩子道歉、说明原因。", sample2Py:"Měi ge rén dōu yǒu qíngxù bù hǎo de shíhòu, zhòngyào de shì màwán zhīhòu yào gēn háizi dàoqiàn, shuōmíng yuányīn."},
+  {gvZh:"A：我婆婆每次都帮我孩子做作业，我觉得这样不太好。", gvPy:"Wǒ pópo měicì dōu bāng wǒ háizi zuò zuòyè, wǒ juéde zhèyàng bú tài hǎo.",
+   sampleZh:"你可以跟她好好聊聊，说明让孩子自己做作业比较好。", samplePy:"Nǐ kěyǐ gēn tā hǎohǎo liáoliao, shuōmíng ràng háizi zìjǐ zuò zuòyè bǐjiào hǎo.", sample2Zh:"也许可以请婆婆用别的方式参与，比如陪孩子玩，而不是帮他写作业。", sample2Py:"Yěxǔ kěyǐ qǐng pópo yòng bié de fāngshì cānyù, bǐrú péi háizi wán, ér búshì bāng tā xiě zuòyè."},
+  {gvZh:"A：我女儿说她不想去补习班了，我不知道该不该让她休息。", gvPy:"Wǒ nǚ'ér shuō tā bùxiǎng qù bǔxíbān le, wǒ bùzhīdào gāi bù gāi ràng tā xiūxi.",
+   sampleZh:"可以先了解一下她不想去的原因，再决定要不要让她休息。", samplePy:"Kěyǐ xiān liǎojiě yíxià tā bùxiǎng qù de yuányīn, zài juédìng yào bú yào ràng tā xiūxi.", sample2Zh:"也许可以让她先休息一阵子，同时观察她的学习状况有没有受影响。", sample2Py:"Yěxǔ kěyǐ ràng tā xiān xiūxi yí zhènzi, tóngshí guānchá tā de xuéxí zhuàngkuàng yǒu méiyǒu shòu yǐngxiǎng."},
+  {gvZh:"A：我孩子说班上同学都在补习，他不想输在起跑点，也想报名。", gvPy:"Wǒ háizi shuō bānshàng tóngxué dōu zài bǔxí, tā bùxiǎng shū zài qǐpǎodiǎn, yě xiǎng bàomíng.",
+   sampleZh:"你可以先了解他是真的有需要，还是只是怕跟不上同学，再决定要不要报名。", samplePy:"Nǐ kěyǐ xiān liǎojiě tā shì zhēnde yǒu xūyào, háishì zhǐshì pà gēnbúshàng tóngxué, zài juédìng yào bú yào bàomíng.", sample2Zh:"可以先问问他想补习哪一科，再看看是不是真的必要。", sample2Py:"Kěyǐ xiān wènwen tā xiǎng bǔxí nǎ yì kē, zài kànkan shìbúshì zhēnde bìyào."},
+  {gvZh:"A：老师说我孩子上课不专心，还常常跟同学吵架，我很担心。", gvPy:"Lǎoshī shuō wǒ háizi shàngkè bù zhuānxīn, hái chángcháng gēn tóngxué chǎojià, wǒ hěn dānxīn.",
+   sampleZh:"别太着急，先跟孩子聊聊学校发生了什么事，了解原因之后再想办法解决。", samplePy:"Bié tài zháojí, xiān gēn háizi liáoliao xuéxiào fāshēngle shénme shì, liǎojiě yuányīn zhīhòu zài xiǎng bànfǎ jiějué.", sample2Zh:"也可以主动跟老师多沟通，了解他在学校的具体情况。", sample2Py:"Yě kěyǐ zhǔdòng gēn lǎoshī duō gōutōng, liǎojiě tā zài xuéxiào de jùtǐ qíngkuàng."},
+  {gvZh:"A：我先生觉得应该体罚孩子，我不同意，我们常常为这件事吵架。", gvPy:"Wǒ xiānsheng juéde yīnggāi tǐfá háizi, wǒ bù tóngyì, wǒmen chángcháng wèi zhè jiàn shì chǎojià.",
+   sampleZh:"你们可以找一个孩子不在的时候好好谈谈，各自说说自己的想法，再一起讨论出一个都能接受的方法。", samplePy:"Nǐmen kěyǐ zhǎo yí ge háizi bú zài de shíhòu hǎohǎo tántán, gèzì shuōshuo zìjǐ de xiǎngfǎ, zài yìqǐ tǎolùn chū yí ge dōu néng jiēshòu de fāngfǎ.", sample2Zh:"也许可以一起看一些教育孩子的书或文章，用比较客观的资料来讨论。", sample2Py:"Yěxǔ kěyǐ yìqǐ kàn yìxiē jiàoyù háizi de shū huò wénzhāng, yòng bǐjiào kèguān de zīliào lái tǎolùn."},
+  {gvZh:"A：我发现孩子最近很少跟我说话，好像有心事，可是问他也不说。", gvPy:"Wǒ fāxiàn háizi zuìjìn hěn shǎo gēn wǒ shuōhuà, hǎoxiàng yǒu xīnshì, kěshì wèn tā yě bù shuō.",
+   sampleZh:"你可以不用一直追问，先多陪陪他，让他感觉到你在身边，他准备好了自然会说。", samplePy:"Nǐ kěyǐ bú yòng yìzhí zhuīwèn, xiān duō péipei tā, ràng tā gǎnjué dào nǐ zài shēnbiān, tā zhǔnbèi hǎo le zìrán huì shuō.", sample2Zh:"也许可以换个方式，比如写信或传讯息，给他多一点表达的空间。", sample2Py:"Yěxǔ kěyǐ huàn ge fāngshì, bǐrú xiěxìn huò chuán xùnxī, gěi tā duō yìdiǎn biǎodá de kōngjiān."}
+];
+
+
+const DIFF_LABELS = ['Dễ','Dễ','Dễ','Trung bình','Trung bình','Trung bình','Khó','Khó','Khó','Khó'];
+const DIFF_CLASS = ['diff-easy','diff-easy','diff-easy','diff-med','diff-med','diff-med','diff-hard','diff-hard','diff-hard','diff-hard'];
+
+function diffTag(i){
+  return `<span class="diff-tag ${DIFF_CLASS[i]}">${DIFF_LABELS[i]}</span>`;
+}
+
+function diffBar(){
+  let bars = '';
+  for(let i=0;i<10;i++){
+    const cls = i<3 ? 'background:#5C8A4A' : (i<6 ? 'background:#C99A3A' : 'background:#B85450');
+    bars += `<span style="${cls}"></span>`;
+  }
+  return `<div class="diff-bar">${bars}</div>`;
+}
+
+function gvScript(zh, py, labelText){
+  return `<div class="gv-script"><div class="label">${labelText}</div>${zh}<div class="py">${py}</div></div>`;
+}
+
+function renderRound1(){
+  let html = `<div class="round-head"><span class="round-num">Vòng 1</span><h2>秒懂关键词</h2></div>
+  <div class="round-desc">Nghe câu ngắn → chọn đúng từ khóa vừa nghe trong 3 giây. Học viên KHÔNG nhìn chữ, chỉ nghe giáo viên đọc, rồi <b>gõ số đáp án (1/2/3) vào ô chat</b> — GV nhìn chat để biết ai chọn gì, nhanh gọn không cần thiết lập gì thêm. (Muốn xem tỉ lệ % trực quan hơn thì dùng Poll VooV theo số tương ứng — xem voov_poll_checklist.docx.)</div>
+  ${diffBar()}`;
+
+  ROUND1.forEach((item, idx) => {
+    const n = String(idx+1).padStart(2,'0');
+    const choicesHtml = item.choices.map((c,i) => `
+      <button class="choice-btn" onclick="selectChoice(this)">
+        <span class="num-badge">${i+1}</span><br>
+        <span class="cz">${c.zh}</span><span class="cp">${c.py}</span>
+      </button>`).join('');
+    html += `
+    <div class="card" data-round="1" data-answer="${item.ans}">
+      <div class="card-top">
+        <div class="tag-group">
+          <span class="item-tag">句子 ${n}</span>
+          ${diffTag(idx)}
+          <span class="poll-tag">poll tùy chọn #${n}</span>
+        </div>
+        <button class="gv-toggle" onclick="toggleGv(this)">👁 GV xem kịch bản</button>
+      </div>
+      ${gvScript(item.gvZh, item.gvPy, 'GV ĐỌC (không hiện cho học viên)')}
+      <div class="timer-row">
+        <div class="timer-circle">3</div>
+        <button class="start-btn" onclick="startTimer(this,3)">▶ 开始（3秒）</button>
+        <button class="reveal-btn" onclick="revealAnswer(this.closest('.card'))">👁 Xem đáp án</button>
+        <span class="status-text"></span>
+      </div>
+      <div class="choices">${choicesHtml}</div>
+    </div>`;
+  });
+  return html;
+}
+
+function renderRound2(){
+  let html = `<div class="round-head"><span class="round-num">Vòng 2</span><h2>听句判断</h2></div>
+  <div class="round-desc">Nghe 1 câu, rồi đọc 1 nhận định — phán đoán đúng/sai trong 3 giây, <b>gõ 1 (对) hoặc 2 (不对) vào ô chat</b>. GV nhìn chat để biết ai chọn gì.</div>
+  ${diffBar()}`;
+
+  ROUND2.forEach((item, idx) => {
+    const n = String(idx+1).padStart(2,'0');
+    const pollN = String(idx+11).padStart(2,'0');
+    html += `
+    <div class="card" data-round="2" data-answer="${item.ans}">
+      <div class="card-top">
+        <div class="tag-group">
+          <span class="item-tag">句子 ${n}</span>
+          ${diffTag(idx)}
+          <span class="poll-tag">poll tùy chọn #${pollN}</span>
+        </div>
+        <button class="gv-toggle" onclick="toggleGv(this)">👁 GV xem kịch bản</button>
+      </div>
+      ${gvScript(item.gvZh, item.gvPy, 'GV ĐỌC (không hiện cho học viên)')}
+      <div class="claim">${item.claimZh}</div>
+      <div class="claim-py">${item.claimPy}</div>
+      <div class="timer-row">
+        <div class="timer-circle">3</div>
+        <button class="start-btn" onclick="startTimer(this,3)">▶ 开始（3秒）</button>
+        <button class="reveal-btn" onclick="revealAnswer(this.closest('.card'))">👁 Xem đáp án</button>
+        <span class="status-text"></span>
+      </div>
+      <div class="tf-row">
+        <button class="tf-btn dui" onclick="selectTf(this)"><span class="num-badge">1</span><br><span class="cz">对</span><span class="cp">duì</span></button>
+        <button class="tf-btn budui" onclick="selectTf(this)"><span class="num-badge">2</span><br><span class="cz">不对</span><span class="cp">búduì</span></button>
+      </div>
+    </div>`;
+  });
+  return html;
+}
+
+function renderOpenRound(roundNum, title, desc, data, seconds){
+  let html = `<div class="round-head"><span class="round-num">Vòng ${roundNum}</span><h2>${title}</h2></div>
+  <div class="round-desc">${desc}</div>
+  ${diffBar()}`;
+
+  data.forEach((item, idx) => {
+    const n = String(idx+1).padStart(2,'0');
+    const labelText = roundNum === 4 ? 'GV ĐỌC VAI A (không hiện cho học viên)' : 'GV HỎI (không hiện cho học viên)';
+    html += `
+    <div class="card open" data-round="${roundNum}">
+      <div class="card-top">
+        <div class="tag-group">
+          <span class="item-tag">${roundNum===4?'情境':'问题'} ${n}</span>
+          ${diffTag(idx)}
+        </div>
+        <button class="gv-toggle" onclick="toggleGv(this)">👁 GV xem kịch bản</button>
+      </div>
+      ${gvScript(item.gvZh, item.gvPy, labelText)}
+      <div class="timer-row">
+        <div class="timer-circle">${seconds}</div>
+        <button class="start-btn" onclick="startTimer(this,${seconds})">▶ 开始（${seconds}秒）</button>
+        <button class="reveal-btn" onclick="revealAnswer(this.closest('.card'))">👁 Xem đáp án</button>
+        <span class="status-text"></span>
+      </div>
+      <div class="sample-answer">
+        <div class="sa-group">
+          <div class="sa-label">参考答案 1 · Gợi ý 1</div>
+          <div class="sa-zh">${item.sampleZh}</div>
+          <div class="sa-py">${item.samplePy}</div>
+        </div>
+        <div class="sa-group">
+          <div class="sa-label">参考答案 2 · Gợi ý 2</div>
+          <div class="sa-zh">${item.sample2Zh}</div>
+          <div class="sa-py">${item.sample2Py}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  return html;
+}
+
+let out = renderRound1();
+out += renderRound2();
+out += renderOpenRound(3, '快问快答', 'Nghe câu hỏi → trả lời to bằng miệng trong 6 giây (không chấm đúng/sai — hết giờ hiện câu trả lời tham khảo để so sánh).', ROUND3, 6);
+out += renderOpenRound(4, '情境反应', 'Nghe 1 câu của nhân vật A → phản ứng lại ngay trong vai người nghe, trong 8 giây (gần nhất với hội thoại thật).', ROUND4, 8);
+
+out += `
+<div class="note-box">
+  <b>Cách chạy trong lớp (online / VooV Meeting)</b>
+  <b class="sub2">Vòng 1 &amp; 2 — cách nhanh nhất: gõ số vào chat</b>
+  Bấm "👁 GV xem kịch bản" để đọc riêng (tắt lại trước khi học viên nhìn màn hình chia sẻ) → đọc to câu → bấm "开始" để tính giờ → học viên gõ số đáp án (1/2/3 hoặc 1/2) vào ô chat trong lúc đếm giờ → hết giờ, GV lướt qua chat đối chiếu trước, rồi bấm "👁 Xem đáp án" khi sẵn sàng để trang tô xanh đáp án đúng cho cả lớp cùng xem.
+  <b class="sub2">Muốn xem tỉ lệ % trực quan hơn (tùy chọn):</b>
+  Có thể thay bằng Poll của VooV (应用 → 投票, tắt "匿名投票") theo nội dung trong <b style="display:inline;">voov_poll_checklist.docx</b> — xem được % real-time nhưng cần thiết lập 20 poll trước.
+  <b class="sub2">Vòng 3 &amp; 4 — không cần chat/poll:</b>
+  Câu hỏi mở, học viên trả lời trực tiếp bằng miệng. Bấm "开始" để tính giờ, hết giờ hệ thống tự hiện "参考答案" (kèm pinyin) để cả lớp so sánh và thảo luận thêm.
+</div>`;
+
+document.getElementById('main').innerHTML = out;
+</script>
+
+<footer>教育孩子 · 听力反应训练 — 10 câu / vòng, dễ → khó</footer>
+
+<script>
+function toggleGv(btn){
+  const box = btn.closest('.card').querySelector('.gv-script');
+  box.classList.toggle('show');
+  btn.textContent = box.classList.contains('show') ? '🙈 GV ẩn kịch bản' : '👁 GV xem kịch bản';
+}
+
+function startTimer(btn, seconds){
+  const card = btn.closest('.card');
+  const circle = card.querySelector('.timer-circle');
+  const status = card.querySelector('.status-text');
+  const revealBtn = card.querySelector('.reveal-btn');
+  btn.disabled = true;
+  revealBtn.classList.remove('ready');
+  circle.classList.add('running');
+  let t = seconds || 3;
+  circle.textContent = t;
+  status.textContent = 'Đang tính giờ…';
+  const interval = setInterval(() => {
+    t -= 1;
+    if(t <= 0){
+      clearInterval(interval);
+      circle.textContent = '0';
+      circle.classList.remove('running');
+      circle.classList.add('done');
+      status.textContent = 'Hết giờ! Bấm "Xem đáp án" khi sẵn sàng.';
+      revealBtn.classList.add('ready');
+    } else {
+      circle.textContent = t;
+    }
+  }, 1000);
+}
+
+function revealAnswer(card){
+  const revealBtn = card.querySelector('.reveal-btn');
+  revealBtn.disabled = true;
+  revealBtn.classList.remove('ready');
+  card.querySelector('.status-text').textContent = 'Đã hiện đáp án.';
+  const round = card.dataset.round;
+  if(round === '1'){
+    const answerIdx = parseInt(card.dataset.answer, 10);
+    const buttons = card.querySelectorAll('.choice-btn');
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if(i === answerIdx){ b.classList.add('correct'); }
+      else if(b.classList.contains('selected')){ b.classList.add('wrong'); }
+    });
+  } else if(round === '2'){
+    const answer = card.dataset.answer;
+    const buttons = card.querySelectorAll('.tf-btn');
+    buttons.forEach(b => {
+      b.disabled = true;
+      const isCorrect = b.classList.contains(answer);
+      if(isCorrect){ b.classList.add('correct'); }
+      else if(b.classList.contains('selected')){ b.classList.add('wrong'); }
+    });
+  } else {
+    const sample = card.querySelector('.sample-answer');
+    if(sample){ sample.classList.add('show'); }
+  }
+}
+
+function selectChoice(btn){
+  const card = btn.closest('.card');
+  card.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function selectTf(btn){
+  const card = btn.closest('.card');
+  card.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+</script>
+
+</body>
+</html>
